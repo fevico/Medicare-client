@@ -9,7 +9,7 @@ const AppRoute = () => {
       <Route path="/" element={<Home />} />
       {/* <Route path="/chat" element={<ChatSystem />} /> */}
       </Route>
-    </Routes>
+    </Routes>  
   )
 }
 
