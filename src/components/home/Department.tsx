@@ -7,7 +7,7 @@ const Department = () => {
       <span className="text-slate-500 text-sm">
         World-class specialists across every field
       </span>
-      <CardItems />
+      <CardItems />    
     </div>
   );
 };

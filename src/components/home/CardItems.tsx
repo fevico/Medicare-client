@@ -12,13 +12,13 @@ const CardItems = () => {
       icon: Heart,
       title: "Neurology",
       description: "Brain, spine & nervous system",
-    },
+    },         
     {
       icon: Heart,
       title: "Pediatrics",
       description: "children & adolescent health",
     },
-    {
+    {  
       icon: Heart,
       title: "Cardiology",
       description: "Heart and cardiovascular care",

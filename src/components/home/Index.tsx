@@ -1,7 +1,12 @@
 import { Plus, Calendar } from 'lucide-react'
 import Department from './Department'
+import { useNavigate } from 'react-router-dom'
 
 const Index = () => {
+  const navigate = useNavigate()
+  const handleBookAppointment = () => {
+    navigate("/book-appointment");
+  }
   return (
     <>
     <section className='flex flex-col items-center justify-center bg-slate-50 py-16 px-4 text-center'>
@@ -15,15 +20,15 @@ const Index = () => {
         Your health, our priority
       </h1>
 
-      {/* Description Text */}
+      {/* Description Text */} 
       <p className='text-gray-500 max-w-md mb-8 text-sm md:text-base leading-relaxed'>
         Book an appointment with one of our specialists in under two minutes. No account needed.
       </p>
 
       {/* CTA Button */}
-      <button className='flex items-center gap-2 bg-indigo-900 hover:bg-indigo-950 text-white font-medium px-6 py-3 rounded-xl transition-colors shadow-sm'>
+      <button onClick={handleBookAppointment} className='flex items-center gap-2 bg-indigo-900 hover:bg-indigo-950 text-white font-medium px-6 py-3 rounded-xl transition-colors shadow-sm'>
         <Calendar className='w-4 h-4' />
-        <span>Book an Appointment</span>
+        <span >Book an Appointment</span>
       </button>
     </section>
     {/* department */}
