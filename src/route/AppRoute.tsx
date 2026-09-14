@@ -1,3 +1,5 @@
+import Dashboard from '@/components/dashboard'
+import DashboardLayout from '@/components/dashboard/layout/DashboardLayout'
 import Layout from '@/components/layout/Layout'
 import Index from '@/pages/appointment/Index'
 import Home from '@/pages/Home'
@@ -14,6 +16,11 @@ const AppRoute = () => {
       </Route>
       <Route path="/staff-login" element={<SignIn />} />
       {/* <Route path="/chat" element={<ChatSystem />} /> */}
+
+      {/* dashboard */}
+      <Route element={<DashboardLayout/>}>
+        <Route path="/dashboard" element={<Dashboard />} />
+        </Route>
       </Route>
     </Routes>  
   )

@@ -1,9 +1,17 @@
 import { Button } from "@/components/ui/button";
 import { Eye, EyeOff, LogIn } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const SignIn = () => {
+    const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const handleSignIn = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Handle sign-in logic here
+    navigate('/dashboard');
+  }
+
   return (
     <div className="flex min-h-screen">
       <div className="w-[35%] bg-blue-800">
@@ -75,7 +83,10 @@ const SignIn = () => {
               </div>
             </div>
             <div className="flex w-full">
-              <Button className="w-full bg-blue-700 hover:bg-blue-800">
+              <Button
+                className="w-full bg-blue-700 hover:bg-blue-800"
+                onClick={handleSignIn}
+              >
                 {" "}
                 <LogIn /> Sign In
               </Button>
