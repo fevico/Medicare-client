@@ -3,6 +3,7 @@ import { Search } from "lucide-react";
 const Header = () => {
          
   return (
+    
     <div className="flex bg-gray-300 p-4 justify-between items-center">
       <div className="flex gap-4">
         <h4>Dashboard</h4>
@@ -12,7 +13,7 @@ const Header = () => {
             <Search className="w-4 h-4" />
           </button>
         </div>
-      </div>
+      </div> 
     </div>
   );
 };
