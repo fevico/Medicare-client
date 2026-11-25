@@ -6,9 +6,9 @@ import { useNavigate } from "react-router-dom";
 const SignIn = () => {
     const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  
   const handleSignIn = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle sign-in logic here
     navigate('/dashboard');
   }
 
