@@ -34,7 +34,6 @@ const SignIn = () => {
           </p>
         </div>
 
-        {/* form */}
         <div className="">
           <form action="">
             {/* email address */}
