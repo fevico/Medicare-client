@@ -9,16 +9,27 @@ const Header = () => {
   }
 
   return (
-    <div className="p-4 flex justify-between border items-center">
-      <div className="flex gap-2">
-        <h3 className="text-blue-600 font-semibold">MedCentral</h3>
-        <p className="text-sm">Hospital & Medical Centre</p>
+    <header className="w-full border-b border-[#E6EAF2] bg-white">
+      <div className="mx-auto flex max-w-[1060px] items-center justify-between px-6 py-4">
+        <button
+          type="button"
+          onClick={() => navigate("/")}
+          className="flex cursor-pointer flex-col items-start text-left"
+        >
+          <h3 className="text-base font-bold leading-tight text-[#2B4394]">
+            MedCentral
+          </h3>
+          <p className="text-xs text-[#64748B]">Hospital &amp; Medical Centre</p>
+        </button>
+        <Button
+          onClick={handleStaffLogin}
+          className="flex cursor-pointer items-center gap-2 rounded-full bg-[#EBF0FA] px-5 py-2.5 text-sm font-semibold text-[#2B4394] transition-colors hover:bg-[#DCE5F7]"
+        >
+          <Lock className="h-4 w-4 text-[#2B4394]" />
+          <span>Staff Login</span>
+        </Button>
       </div>
-      <Button onClick={handleStaffLogin} className="flex items-center gap-2 rounded-full bg-blue-100/80 px-5 py-2.5 text-sm font-semibold text-blue-950 hover:bg-blue-200 transition-colors">
-        <Lock className="h-4 w-4 text-blue-950" />
-        <span>Staff Login</span>
-      </Button>
-    </div>
+    </header>
   );
 }; 
 

@@ -1,17 +1,27 @@
+import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
 import CardItems from "../home/CardItems";
 import { Card } from "../ui/card";
 import Doctors from "../home/Doctors";
 
 const AppointmentForm = () => {
+  const [searchParams] = useSearchParams();
+  const [selectedDepartment, setSelectedDepartment] = useState(
+    searchParams.get("department") || ""
+  );
+
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-5xl mx-auto px-4 py-8">
       <div className="">
-        <div className="mb-4">
-          <p className="text-sm text-gray-400 font-semibold">
+        <div className="mb-8">
+          <p className="text-sm text-gray-500 font-semibold mb-3">
             1. Choose Department
           </p>
-          <CardItems />
+          <CardItems
+            selectedDepartment={selectedDepartment}
+            onSelect={setSelectedDepartment}
+          />
         </div>
 
         <div className="mb-4">
