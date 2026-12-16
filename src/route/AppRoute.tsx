@@ -10,10 +10,10 @@ const AppRoute = () => {
   return (
     <Routes>
         <Route>
-      <Route element={<Layout/>}>
-      <Route path="/" element={<Home />} />
-      <Route path="/book-appointment" element={<Index />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
       </Route>
+      <Route path="/book-appointment" element={<Index />} />
       <Route path="/staff-login" element={<SignIn />} />
 
       {/* dashboard */}

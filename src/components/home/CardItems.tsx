@@ -157,11 +157,22 @@ export const DEPARTMENTS: DepartmentItem[] = [
 interface CardItemsProps {
   selectedDepartment?: string;
   onSelect?: (department: string) => void;
+  variant?: "home" | "compact";
 }
 
-const CardItems = ({ selectedDepartment, onSelect }: CardItemsProps) => {
+const CardItems = ({
+  selectedDepartment,
+  onSelect,
+  variant = "home",
+}: CardItemsProps) => {
+  const isCompact = variant === "compact";
+
   return (
-    <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div
+      className={`grid w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 ${
+        isCompact ? "gap-3" : "gap-5"
+      }`}
+    >
       {DEPARTMENTS.map((item) => {
         const Icon = item.icon;
         const isSelected = selectedDepartment === item.title;
@@ -171,24 +182,47 @@ const CardItems = ({ selectedDepartment, onSelect }: CardItemsProps) => {
             key={item.title}
             type="button"
             onClick={() => onSelect?.(item.title)}
-            className={`group flex flex-col items-start rounded-2xl border bg-white p-5 text-left transition-all duration-200 ${
+            className={`group flex flex-col items-start rounded-2xl border bg-white text-left transition-all duration-200 ${
+              isCompact ? "p-4" : "p-5"
+            } ${
               isSelected
-                ? "border-[#2B4394] bg-[#F8FAFF] ring-2 ring-[#2B4394]/15"
-                : "border-[#E6EAF2] hover:border-[#C5D2F0] hover:shadow-[0_4px_16px_rgba(43,67,148,0.08)]"
+                ? "border-[#2B4394] bg-[#F4F7FF] ring-2 ring-[#2B4394]/15"
+                : "border-[#E2E8F0] hover:border-[#C5D2F0] hover:shadow-[0_4px_16px_rgba(43,67,148,0.08)]"
             } ${onSelect ? "cursor-pointer" : "cursor-default"}`}
           >
-            {/* Soft blue-indigo rounded icon container */}
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#EBF0FA] text-[#2B4394] transition-colors group-hover:bg-[#E1E9FA]">
-              <Icon className="h-5 w-5" />
-            </div>
+            {isCompact ? (
+              <div
+                className={`mb-3 transition-colors ${
+                  isSelected
+                    ? "text-[#2B4394]"
+                    : "text-[#334155] group-hover:text-[#2B4394]"
+                }`}
+              >
+                <Icon className="h-[19px] w-[19px]" />
+              </div>
+            ) : (
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#EBF0FA] text-[#2B4394] transition-colors group-hover:bg-[#E1E9FA]">
+                <Icon className="h-5 w-5" />
+              </div>
+            )}
 
             {/* Department Title */}
-            <h3 className="mb-1 text-[15px] font-bold leading-snug text-[#0F172A]">
+            <h3
+              className={`font-bold leading-snug text-[#0F172A] ${
+                isCompact ? "mb-1 text-[13px]" : "mb-1 text-[15px]"
+              }`}
+            >
               {item.title}
             </h3>
 
             {/* Department Subtitle */}
-            <p className="text-[13px] leading-relaxed text-[#64748B]">
+            <p
+              className={`text-[#64748B] ${
+                isCompact
+                  ? "text-[11.5px] leading-snug"
+                  : "text-[13px] leading-relaxed"
+              }`}
+            >
               {item.description}
             </p>
           </button>
